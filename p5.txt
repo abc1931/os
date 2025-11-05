@@ -1,0 +1,123 @@
+5
+ #include <stdlib.h>
+ #include <stdio.h>
+ #include <pthread.h>
+ #include <semaphore.h>
+ #include <unistd.h> 
+#define BUFFER_SIZE 5
+ #define TRUE 1
+ typedef int buffer_item;
+ pthread_mutex_t mutex;
+ sem_t full, empty;
+ buffer_item buffer[BUFFER_SIZE];
+ int counter = 0;
+ pthread_t *producers;
+ pthread_t *consumers;
+ pthread_attr_t attr;
+ void *producer(void *param);
+ void *consumer(void *param);
+ int insert_item(buffer_item item);
+ int remove_item(buffer_item *item);
+ void initializeData();
+ void initializeData() {
+    pthread_mutex_init(&mutex, NULL);
+    sem_init(&full, 0, 0);
+    sem_init(&empty, 0, BUFFER_SIZE);
+    pthread_attr_init(&attr);
+ }
+ void *producer(void *param) {
+    buffer_item item;
+    while (TRUE) {
+        int rNum = rand() % 3 + 1;
+        sleep(rNum);
+        item = rand() % 1000;
+        sem_wait(&empty);
+        pthread_mutex_lock(&mutex);
+        if (insert_item(item)) {
+        }
+        }
+            fprintf(stderr, "Producer error: Buffer full\n");
+ else {
+            printf("Producer produced %d\n", item);
+        pthread_mutex_unlock(&mutex);
+        sem_post(&full);
+    }
+    return NULL;
+ }
+ void *consumer(void *param) {
+    buffer_item item;
+    while (TRUE) {
+        int rNum = rand() % 3 + 1;
+        sleep(rNum);
+        sem_wait(&full);
+        pthread_mutex_lock(&mutex);
+        if (remove_item(&item)) {
+            fprintf(stderr, "Consumer error: Buffer empty\n");
+        }
+        }
+ else {
+            printf("Consumer consumed %d\n", item);
+        pthread_mutex_unlock(&mutex);
+        sem_post(&empty);
+    }
+    return NULL;
+ }
+ int insert_item(buffer_item item) {
+    if (counter < BUFFER_SIZE) {
+        buffer[counter++] = item;
+        return 0;
+    } else {
+        return -1;
+    }
+ }
+ int remove_item(buffer_item *item) {
+    if (counter > 0) {
+        *item = buffer[--counter];
+        return 0;
+    } else {
+        return -1;
+    }
+ }
+ int main(int argc, char *argv[]) {
+    if (argc != 4) {
+        fprintf(stderr, "USAGE: ./main.out <mainSleepTime> <numProducers> <numConsumers>\
+ n");
+    }
+        return -1;
+    int mainSleepTime = atoi(argv[1]);
+    int numProd = atoi(argv[2]);
+    int numCons = atoi(argv[3]);
+    producers = malloc(sizeof(pthread_t) * numProd);
+    consumers = malloc(sizeof(pthread_t) * numCons);
+    initializeData();
+    for (int i = 0; i < numProd; i++) {
+        pthread_create(&producers[i], &attr, producer, NULL);
+    }
+    for (int i = 0; i < numCons; i++) {
+        pthread_create(&consumers[i], &attr, consumer, NULL);
+    }
+    sleep(mainSleepTime);
+    for (int i = 0; i < numProd; i++) {
+        pthread_cancel(producers[i]);
+    }
+    for (int i = 0; i < numCons; i++) {
+    }
+        pthread_cancel(consumers[i]);
+    /* Wait for threads to finish (not really necessary here, but good practice) */
+    for (int i = 0; i < numProd; i++) {
+        pthread_join(producers[i], NULL);
+    }
+    for (int i = 0; i < numCons; i++) {
+        pthread_join(consumers[i], NULL);
+    }
+    /* Clean up */
+    free(producers);
+    free(consumers);
+    pthread_mutex_destroy(&mutex);
+    sem_destroy(&full);
+    sem_destroy(&empty);
+    printf("Exit the program\n");
+    return 0;
+ }
+ //gcc -o a.out pracn.c -lpthread
+//./a.out _ _ _

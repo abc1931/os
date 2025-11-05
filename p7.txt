@@ -1,0 +1,211 @@
+7
+#include <stdio.h>
+ int main() {
+    int n = 5; // Number of processes
+    int m = 3; // Number of resources
+    int alloc[5][3] = {
+        {0, 1, 0}, // P0
+        {2, 0, 0}, // P1
+        {3, 0, 2}, // P2
+        {2, 1, 1}, // P3
+        {0, 0, 2}  // P4
+    };
+    int max[5][3] = {
+        {7, 5, 3}, // P0
+        {3, 2, 2}, // P1
+        {9, 0, 2}, // P2
+        {2, 2, 2}, // P3
+        {4, 3, 3}  // P4
+    };
+    int avail[3] = {3, 3, 2};
+    int f[5] = {0};      
+    int ans[5];          
+    int ind = 0;        
+    int need[5][3];
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            need[i][j] = max[i][j] - alloc[i][j];
+        }
+    }
+    for (int count = 0; count < n; count++) {
+        for (int i = 0; i < n; i++) {
+            if (f[i] == 0) {
+                int canExecute = 1;
+                for (int j = 0; j < m; j++) {
+                    if (need[i][j] > avail[j]) {
+                        canExecute = 0;
+                        break;
+                    }
+                }
+                if (canExecute) {
+                    for (int j = 0; j < m; j++) {
+                        avail[j] += alloc[i][j];
+                    }
+                    ans[ind++] = i;
+                    f[i] = 1;
+                }
+            }
+        }
+    }
+    int allFinished = 1;
+    for (int i = 0; i < n; i++) {
+        if (f[i] == 0) {
+            allFinished = 0;
+            break;
+        }
+    }
+    if (allFinished) {
+        printf("Following is the SAFE Sequence:\n");
+        for (int i = 0; i < n; i++) {
+            printf(" P%d", ans[i]);
+            if (i != n - 1) {
+                printf(" ->");
+            }
+        }
+        printf("\n");
+    } else {
+        printf("System is NOT in a safe state. No safe sequence found.\n");
+    }
+    return 0;
+ }
+ 
+#include <stdio.h>
+ int main() {
+    int n = 5; // Number of processes
+    int m = 3; // Number of resources
+    int alloc[5][3] = {
+        {0, 1, 0}, // P0
+        {2, 0, 0}, // P1
+        {3, 0, 2}, // P2
+        {2, 1, 1}, // P3
+        {0, 0, 2}  // P4
+    };
+    int max[5][3] = {
+        {7, 5, 3}, // P0
+        {3, 2, 2}, // P1
+        {9, 0, 2}, // P2
+        {2, 2, 2}, // P3
+        {4, 3, 3}  // P4
+    };
+    int avail[3] = {3, 3, 2};
+    int f[5] = {0};      
+    int ans[5];          
+    int ind = 0;        
+    int need[5][3];
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            need[i][j] = max[i][j] - alloc[i][j];
+        }
+    }
+    for (int count = 0; count < n; count++) {
+        for (int i = 0; i < n; i++) {
+            if (f[i] == 0) {
+                int canExecute = 1;
+                for (int j = 0; j < m; j++) {
+                    if (need[i][j] > avail[j]) {
+                        canExecute = 0;
+                        break;
+                    }
+                }
+                if (canExecute) {
+                    for (int j = 0; j < m; j++) {
+                        avail[j] += alloc[i][j];
+                    }
+                    ans[ind++] = i;
+                    f[i] = 1;
+                }
+            }
+        }
+    }
+    int allFinished = 1;
+    for (int i = 0; i < n; i++) {
+        if (f[i] == 0) {
+            allFinished = 0;
+            break;
+        }
+    }
+    if (allFinished) {
+        printf("Following is the SAFE Sequence:\n");
+        for (int i = 0; i < n; i++) {
+            printf(" P%d", ans[i]);
+            if (i != n - 1) {
+                printf(" ->");
+            }
+        }
+        printf("\n");
+    } else {
+        printf("System is NOT in a safe state. No safe sequence found.\n");
+    }
+    return 0;
+ }
+ #include <stdio.h>
+ int main() {
+    int n = 5; // Number of processes
+    int m = 3; // Number of resources
+    int alloc[5][3] = {
+        {0, 1, 0}, // P0
+        {2, 0, 0}, // P1
+        {3, 0, 2}, // P2
+        {2, 1, 1}, // P3
+        {0, 0, 2}  // P4
+    };
+    int max[5][3] = {
+        {7, 5, 3}, // P0
+        {3, 2, 2}, // P1
+        {9, 0, 2}, // P2
+        {2, 2, 2}, // P3
+        {4, 3, 3}  // P4
+    };
+    int avail[3] = {3, 3, 2};
+    int f[5] = {0};      
+    int ans[5];          
+    int ind = 0;        
+    int need[5][3];
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            need[i][j] = max[i][j] - alloc[i][j];
+        }
+    }
+    for (int count = 0; count < n; count++) {
+        for (int i = 0; i < n; i++) {
+            if (f[i] == 0) {
+                int canExecute = 1;
+                for (int j = 0; j < m; j++) {
+                    if (need[i][j] > avail[j]) {
+                        canExecute = 0;
+                        break;
+                    }
+                }
+                if (canExecute) {
+                    for (int j = 0; j < m; j++) {
+                        avail[j] += alloc[i][j];
+                    }
+                    ans[ind++] = i;
+                    f[i] = 1;
+                }
+            }
+        }
+    }
+    int allFinished = 1;
+    for (int i = 0; i < n; i++) {
+        if (f[i] == 0) {
+            allFinished = 0;
+            break;
+        }
+    }
+    if (allFinished) {
+        printf("Following is the SAFE Sequence:\n");
+        for (int i = 0; i < n; i++) {
+            printf(" P%d", ans[i]);
+            if (i != n - 1) {
+                printf(" ->");
+            }
+        }
+        printf("\n");
+    } else {
+        printf("System is NOT in a safe state. No safe sequence found.\n");
+    }
+    return 0;
+ }
+ //gcc -o a pracn.c 
+//./a

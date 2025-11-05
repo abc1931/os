@@ -1,0 +1,66 @@
+8
+
+#include <stdio.h>
+int n, nfint in[100];             
+int p[50];               
+int i, j, k;             
+int pgfaultcnt = 0;      
+void getData() {
+    printf("\nEnter length of page reference sequence: ");
+    scanf("%d", &n);
+    printf("Enter the page reference sequence: ");
+    for (i = 0; i < n; i++)
+        scanf("%d", &in[i]);
+    printf("Enter number of frames: ");
+    scanf("%d", &nf);
+}
+void initialize() {
+    pgfaultcnt = 0;
+    for (i = 0; i < nf; i++)
+        p[i] = 9999;  // Using 9999 as a dummy value to indicate empty
+}
+int isHit(int data) {
+    for (j = 0; j < nf; j++) {
+        if (p[j] == data)
+            return 1; // Hit
+    }
+    return 0; 
+}
+void dispPages() {
+    for (k = 0; k < nf; k++) {
+        if (p[k] != 9999)
+            printf(" %d", p[k]);
+    }
+}
+void dispPgFaultCnt() {
+    printf("\nTotal number of page faults: %d\n", pgfaultcnt);
+}
+void fifo() {
+    initialize();
+    for (i = 0; i < n; i++) {
+        printf("\nFor %d :", in[i]);
+
+        if (!isHit(in[i])) {
+            for (k = 0; k < nf - 1; k++)
+                p[k] = p[k + 1];
+
+            p[k] = in[i]; 
+            pgfaultcnt++;
+            dispPages();
+        } else {
+            printf(" No page fault");
+        }
+    }
+    dispPgFaultCnt();
+}
+int main() {
+    getData();
+    fifo();
+    return 0;
+}
+
+
+ 
+
+
+
